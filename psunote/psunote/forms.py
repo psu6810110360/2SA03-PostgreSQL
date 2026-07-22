@@ -13,6 +13,12 @@ class TagListField(Field):
         self.remove_duplicates = remove_duplicates
         self.data = []
 
+    def process_data(self, value):
+        if value:
+            self.data = [tag.name for tag in value]
+        else:
+            self.data = []
+
     def process_formdata(self, valuelist):
         data = []
         if valuelist:
